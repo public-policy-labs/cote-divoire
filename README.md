@@ -4,7 +4,9 @@ Adaptateur pays (contrat `Country`), vues propres à la Côte d'Ivoire et config
 
 Partie de [Public Policy Lab](https://github.com/public-policy-labs) : moteur et interface génériques dans [openfisca-policy-app](https://github.com/public-policy-labs/openfisca-policy-app) ; organisation et plan de migration dans [docs/mutualisation-entre-pays.md](https://github.com/public-policy-labs/openfisca-policy-app/blob/main/docs/mutualisation-entre-pays.md) (section « Organisation et noms »).
 
-État (16/12/2026) : adaptateur créé (paquet `public_policy_lab_cote_divoire`, voir ci-dessous) ; instance non déployée.
+État (16/12/2026) : adaptateur créé (paquet `public_policy_lab_cote_divoire`, voir ci-dessous).
+
+Instance : déployée le 16/12/2026 sur le serveur (10.131.1.2:8812) par [public-policy-labs/deploy](https://github.com/public-policy-labs/deploy) (`pays/cote-divoire`) ; adresse publique https://lab-cote-divoire.tax-benefit.org en attente du DNS et du client Keycloak `lab-cote-divoire`.
 
 ## Adaptateur pays
 
