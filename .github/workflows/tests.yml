@@ -16,7 +16,7 @@ jobs:
       - name: Environnement
         run: |
           uv venv -p 3.11
-          uv pip install -e ".[dev]" "openfisca-survey-manager==6.7.1"
+          uv pip install -e ".[dev]"
       - name: Lint
         run: uv run --no-sync ruff check .
       - name: Tests
