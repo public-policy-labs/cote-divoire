@@ -12,7 +12,7 @@ requires-python = ">=3.11"
 dependencies = [
     # Cœur TaxeIneq (TaxeIneqCountry, conventions) et système socio-fiscal du pays ; l'extra [app] tire
     # openfisca-policy-app[shiny] (tag épinglé par afrique-ouest). Non publiés sur PyPI : sources git.
-    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@fd63106",
+    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@bbb7185",
 ]
 
 [project.optional-dependencies]
