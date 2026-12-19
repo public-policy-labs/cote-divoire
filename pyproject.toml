@@ -11,8 +11,9 @@ license = { text = "AGPL-3.0-or-later" }
 requires-python = ">=3.11"
 dependencies = [
     # Cœur TaxeIneq (TaxeIneqCountry, conventions) et système socio-fiscal du pays ; l'extra [app] tire
-    # openfisca-policy-app[shiny] (v0.11.1, tag épinglé par afrique-ouest). Non publiés sur PyPI : sources git.
-    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@c7fed5a",
+    # openfisca-policy-app[shiny] (plancher >=0.11.1 ; source git de développement d'afrique-ouest, version exacte
+    # fixée au déploiement, public-policy-labs/deploy). Non publiés sur PyPI : sources git.
+    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@2f5e749",
 ]
 
 [project.optional-dependencies]
