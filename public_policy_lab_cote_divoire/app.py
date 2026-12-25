@@ -37,6 +37,8 @@ class CoteDIvoire(TaxeIneqCountry):
     # partir du 2015-01-01 ; en 2014, TEC de l'UEMOA à quatre bandes, plafond 20 %. La nomenclature
     # ``Produits_CIV.xlsx`` y classe 13 produits (viandes, abats, tomate, pâte de tomate, savon, yaourt,
     # eau minérale, chocolat, cacao en poudre, saucisson).
+    # Même repli que celui du scénario d'étude du cœur (replis.BIENS_SPECIFIQUES_AVANT_2015, décision du 25/12/2026,
+    # afrique-ouest #46) ; l'application n'applique que celui-ci, avec la source propre au pays.
     conventional_fallbacks = (
         ConventionalFallback(
             f"{TAX_PARAMETERS}.droits_douane.biens_specifiques",

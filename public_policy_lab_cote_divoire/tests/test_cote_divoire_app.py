@@ -59,7 +59,7 @@ def test_reforme_tva(legislation):
 
 
 def test_cle_de_cache(monkeypatch):
-    monkeypatch.setattr(CIV, "_fingerprint", "empreinte-factice")
+    monkeypatch.setattr(CIV, "_fingerprints", {CIV.survey_year: "empreinte-factice"})
     options = CIV.default_options()
     assert options == Options(year=2014)
     reference = cache_key(CIV.cache_content(options, {}))
