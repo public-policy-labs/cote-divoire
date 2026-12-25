@@ -89,3 +89,22 @@ def test_parameter_sections_exist_in_the_system(legislation):
     for section in CIV.parameter_sections:
         for path in section.parameters:
             parameter_node(legislation.parameters, path)
+
+
+@pytest.mark.parametrize("year, expected, absent", [
+    (2014, {"impot_salaires", "contribution_nationale", "bareme"}, {"bareme_its", "ricf"}),
+    (2024, {"bareme_its", "ricf"}, {"impot_salaires", "contribution_nationale", "bareme"}),
+])
+def test_income_tax_section_by_year(legislation, year, expected, absent):
+    """La section de l'impôt sur le revenu s'édite avant et après l'ITS de 2024 (bouton « Réforme » du lab public)."""
+    from openfisca_policy_app.shiny import params
+
+    fields = [f for f in params.fields(CIV, legislation, year, "fr") if f.section == "section.income_tax"]
+    names = {f.path.split(".")[2].split("[")[0] for f in fields}
+    assert expected <= names and not names & absent
+    # Libellés : descriptions du modèle (racine du YAML), pas le nom brut du paramètre.
+    from openfisca_policy_app.engine import parameter_node
+
+    for name in expected:
+        path = f"prelevements_obligatoires.impot_revenu.{name}"
+        assert parameter_node(legislation.parameters, path).description, path
