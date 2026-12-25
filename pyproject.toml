@@ -13,7 +13,7 @@ dependencies = [
     # Cœur TaxeIneq (TaxeIneqCountry, conventions) et système socio-fiscal du pays ; l'extra [app] tire
     # openfisca-policy-app[shiny] (plancher >=0.11.1 ; source git de développement d'afrique-ouest, version exacte
     # fixée au déploiement, public-policy-labs/deploy). Non publiés sur PyPI : sources git.
-    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@5350be1",
+    "openfisca-ceq-afrique-ouest[app,cote-d-ivoire] @ git+https://github.com/openfisca/openfisca-ceq-afrique-ouest@1f7e738",
     # 2.3.9 : description du barème de l'ITS à la racine (libellé de la section « Impôt sur le revenu » en 2024).
     "openfisca-cote-d-ivoire >=2.3.9",
 ]
