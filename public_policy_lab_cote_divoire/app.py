@@ -25,13 +25,17 @@ class CoteDIvoire(TaxeIneqCountry):
     # Enquête harmonisée TaxeIneq de la Côte d'Ivoire : ENV 2014 (``year_by_country`` d'afrique-ouest).
     survey_year = 2014
     catalog = _catalog("Côte d'Ivoire", "Côte d'Ivoire")
-    # Impôt sur le revenu des ménages en 2014 (``impot_revenu`` d'openfisca-cote-d-ivoire) : impôt sur les
-    # salaires (avant l'ITS de 2024), contribution nationale et barème de l'impôt général sur le revenu (IGR).
+    # Impôt sur le revenu des ménages (``impot_revenu`` d'openfisca-cote-d-ivoire). Jusqu'en 2023 : impôt sur les
+    # salaires, contribution nationale et barème de l'impôt général sur le revenu (IGR), clos au 2024-01-01 ; à
+    # partir de 2024 : barème de l'ITS et réduction pour charges de famille (RICF), non définis avant. Seuls les
+    # paramètres définis à l'année simulée s'affichent (``params.fields``) : 2014 (lab à données) et 2024 (public).
     parameter_sections = TaxeIneqCountry.parameter_sections + (
         ParameterSection("section.income_tax", (
             f"{INCOME_TAX_PARAMETERS}.impot_salaires",
             f"{INCOME_TAX_PARAMETERS}.contribution_nationale",
-            f"{INCOME_TAX_PARAMETERS}.bareme")),
+            f"{INCOME_TAX_PARAMETERS}.bareme",
+            f"{INCOME_TAX_PARAMETERS}.bareme_its",
+            f"{INCOME_TAX_PARAMETERS}.ricf")),
     )
     # Valeur retenue le 16/12/2026, conventionnelle : la catégorie 4 du TEC CEDEAO (35 %) n'existe qu'à
     # partir du 2015-01-01 ; en 2014, TEC de l'UEMOA à quatre bandes, plafond 20 %. La nomenclature
