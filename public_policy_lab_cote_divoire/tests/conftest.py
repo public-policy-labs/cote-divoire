@@ -1,7 +1,8 @@
 """Tests sans données en CI, tests sur données en local.
 
 Les enquêtes harmonisées (TaxeIneq) et la nomenclature des produits ne sont pas publiques : elles sont lues
-hors dépôt par la configuration d'openfisca-survey-manager (``raw_data.ini``, sections ``[ceq]`` et
+hors dépôt par la configuration d'openfisca-data-manager (``raw_data.ini`` ; ancien dossier
+openfisca-survey-manager en repli ; sections ``[ceq]`` et
 ``[cote_d_ivoire]``). Sans elles, le module de test qui les lit dès l'import est ignoré à la collecte.
 """
 
@@ -13,10 +14,20 @@ COUNTRY = "cote_d_ivoire"
 DATA_TEST_MODULES = ["test_cote_divoire_app_donnees.py"]
 
 
+def _config_directory() -> Path:
+    """Dossier de configuration, dans l'ordre d'openfisca-data-manager >= 7.8 : ``$OPENFISCA_DATA_MANAGER_CONFIG_DIR``,
+    puis ``<XDG>/openfisca-data-manager`` s'il existe, sinon l'ancien ``<XDG>/openfisca-survey-manager`` (repli)."""
+    explicit = os.environ.get("OPENFISCA_DATA_MANAGER_CONFIG_DIR")
+    if explicit:
+        return Path(explicit)
+    home = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    new = home / "openfisca-data-manager"
+    return new if new.is_dir() else home / "openfisca-survey-manager"
+
+
 def _config() -> configparser.ConfigParser:
-    directory = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     parser = configparser.ConfigParser()
-    parser.read(directory / "openfisca-survey-manager" / "raw_data.ini")
+    parser.read(_config_directory() / "raw_data.ini")
     return parser
 
 
