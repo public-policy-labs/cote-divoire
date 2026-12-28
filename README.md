@@ -36,5 +36,26 @@ POLICY_APP_COUNTRY=cote-divoire python -m openfisca_policy_app.shiny --port 8766
 ```
 
 Données : l'enquête et la nomenclature ne sont pas publiques ; elles sont lues hors dépôt par
-`raw_data.ini` d'openfisca-survey-manager (sections `[ceq]` et `[cote_d_ivoire]`). Sans elles, seuls les tests sans
+`raw_data.ini` d'openfisca-data-manager (ex-survey-manager) (sections `[ceq]` et `[cote_d_ivoire]`). Sans elles, seuls les tests sans
 données tournent (c'est le cas en CI). Limites et contrôles : voir `documentation/app-multipays.md` d'afrique-ouest.
+
+## Partage du cœur TaxeIneq (vérifié le 28/12/2026)
+
+Trois couches, chacune dans son dépôt ; aucune ne contient les données :
+
+| Couche | Dépôt | Contenu |
+|---|---|---|
+| Cœur commun | [openfisca-ceq-afrique-ouest](https://github.com/openfisca/openfisca-ceq-afrique-ouest) (`openfisca_ceq_afrique_ouest.app`) | `TaxeIneqCountry`, lecture des enquêtes, rails `reference` et `taxeineq`, types de conventions et d'ajustements, cas types |
+| Adaptateur pays | ce dépôt (`public_policy_lab_cote_divoire/app.py`) | sous-classe du pays : code, ISO, catalogue, sections de paramètres, conventions et ajustements propres au pays, point d'entrée `cote-divoire` |
+| Données | hors dépôt, `raw_data.ini` (sections `[ceq]` et `[cote_d_ivoire]`) | enquête, nomenclature ; jamais versionnées |
+
+- Surface importée du cœur : `TAX_PARAMETERS`, `ConventionalFallback`, `TaxeIneqCountry`, `_catalog`. `_catalog` est un nom privé du cœur : le renommer ou le retirer casse cet
+  adaptateur (à rendre public dans afrique-ouest si le cœur bouge).
+- Le cœur ne contient aucune classe pays ni aucun point d'entrée ; il ne connaît les pays que par des tables
+  (`SURVEY_NAMES`, etc.). Un choix propre au pays va ici, pas dans le cœur.
+- Version du cœur : épinglée par commit dans `pyproject.toml` (développement et CI). La version servie est fixée
+  par le `uv.lock` de [public-policy-labs/deploy](https://github.com/public-policy-labs/deploy) (`pays/cote-divoire` et
+  `pays/cote-divoire-public`), qui peut différer de cet épinglage.
+- Modifier le cœur : PR dans afrique-ouest, puis montée de l'épinglage ici, puis relock dans deploy.
+- CI : les tests sans données construisent l'adaptateur sur le cœur épinglé (`tests/test_*_app.py`) ; les tests
+  `*_donnees.py` ne tournent qu'en local, données présentes.
